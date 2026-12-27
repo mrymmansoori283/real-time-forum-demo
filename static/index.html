@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Real-Time Forum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Homemade+Apple&family=Sedgwick+Ave&display=swap">
+  <link rel="stylesheet" href="/static/style.css?v=16">
+  <link rel="stylesheet" href="/static/chat.css?v=17">     
+  <link rel="stylesheet" href="/static/stories.css?v=16">
+  <link rel="stylesheet" href="/static/forum.css?v=16">
+  <link rel="stylesheet" href="/static/tour.css?v=16"> 
+  <link rel="stylesheet" href="/static/profile.css?v=16">
+  <link rel="stylesheet" href="/static/book.css?v=16">
+  <link rel="stylesheet" href="/static/background.css?v=16">
+  <link rel="stylesheet" href="/static/dialog.css?v=16">
+  <link rel="stylesheet" href="/static/theme.css?v=16">    
+  <script src="/static/theme.js?v=16"></script>           
+  
+
+</head>
+<body>
+
+  <div id="bg-lines" aria-hidden="true"></div>
+
+
+  <main id="book" class="closed pending">
+
+    <div class="side-tabs" aria-hidden="true">
+      <span class="t1"></span><span class="t2"></span><span class="t3"></span>
+      <span class="t4"></span><span class="t5"></span><span class="t6"></span>
+    </div>
+    <div class="bookmark" aria-hidden="true"></div>
+
+  <section id="app-view">
+    <div class="notebook">
+
+      <div class="page">
+        <!-- LEFT PAGE: profile + navigation -->
+        <aside id="sidebar">
+          <!-- click the picture to open your profile page -->
+          <div class="polaroid" id="profile-open" role="button" tabindex="0" title="View your profile" aria-label="View your profile">
+            <div class="polaroid-photo"><span class="blob b1"></span><span class="blob b2"></span><span id="polaroid-initial"></span>
+              <button type="button" id="avatar-add" class="avatar-add" title="Change profile picture" aria-label="Change profile picture">+</button>
+            </div>
+            <strong id="current-user"></strong>
+          </div>
+          <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+          <p id="avatar-msg" class="avatar-msg" role="status"></p>
+          <div class="divider"><span></span></div>
+          <nav id="side-nav">
+            <button type="button" data-go="posts" data-cat="" class="active">The Daily Pages</button>
+            <div id="side-cats"></div>
+            <!-- phone tab bar only (hidden on desktop); Groups is the tab next to Messages, like on desktop -->
+            <button type="button" data-go="messages" class="phone-only">Messages <em id="side-badge" class="badge hidden"></em></button>
+          </nav>
+          <button id="logout-btn" type="button">Log Out</button>
+          <button id="tour-btn" class="tour-link" type="button">Take a tour</button>
+        </aside>
+
+        <!-- CENTER PAGE: stories + posts / groups -->
+        <section id="center" data-view="home">
+          <div class="page-head">
+            <h2 id="page-title">The Daily Pages</h2>
+            <span id="page-date" class="page-date"></span>
+          </div>
+          <section id="stories"></section>
+          <div id="feed"></div>
+        </section>
+
+        <!-- RIGHT PAGE: search + online / messages -->
+        <aside id="right">
+          <label class="search"><i class="ring"></i><input id="post-search" type="search" placeholder="Search posts..." autocomplete="off"></label>
+          <div id="chat"></div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+    <!-- COVER: login / register live here; it swings open after a successful login -->
+    <!-- LEAVES: paper sheets + the cover, all hinged at the spine. Login/register live on the cover. -->
+    <section id="auth-view">
+      <div class="leaf sheet last" style="--i:4; --tone:var(--paper-2)"><div class="sheet-front"></div><div class="sheet-back"></div></div>
+      <div class="leaf sheet" style="--i:3; --tone:var(--paper)"><div class="sheet-front"></div><div class="sheet-back"></div></div>
+      <div class="leaf sheet" style="--i:2; --tone:var(--paper-2)"><div class="sheet-front"></div><div class="sheet-back"></div></div>
+      <div class="leaf sheet" style="--i:1; --tone:var(--paper)"><div class="sheet-front"></div><div class="sheet-back"></div></div>
+      <div class="leaf cover" style="--i:0">
+        <div class="cover-front">
+          <span class="band"></span>
+          <div class="auth-stack">
+          <div class="cover-head">
+            <h1 class="cover-title">
+              <span class="t-small">real time</span>
+              <span class="t-big">FORUM</span>
+            </h1>
+          </div>
+          <div class="label" id="auth-label">
+            <svg class="label-art" aria-hidden="true"><path class="l-fill"/><path class="l-line l1"/><path class="l-line l2"/></svg>
+          <div class="card">
+      <span class="sparkle">✦</span>
+      <p class="subtitle">your little corner of the internet</p>
+
+      <div class="tabs">
+        <button id="tab-login" class="active" type="button">Login</button>
+        <button id="tab-register" type="button">Register</button>
+      </div>
+
+      <p id="auth-message" class="message"></p>
+
+      <form id="login-form">
+        <input name="identifier" placeholder="Nickname or e-mail" autocomplete="username" required>
+        <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit">Log in</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <input name="nickname" placeholder="Nickname" autocomplete="username" required minlength="3" maxlength="20">
+        <div class="row2">
+          <input name="age" type="number" placeholder="Age" autocomplete="off" required min="13" max="120">
+          <select name="gender" autocomplete="sex" required>
+            <option value="">Gender</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+        </div>
+        <input name="first_name" placeholder="First name" autocomplete="given-name" required>
+        <input name="last_name" placeholder="Last name" autocomplete="family-name" required>
+        <input name="email" type="email" placeholder="E-mail" autocomplete="email" required>
+        <input name="password" type="password" placeholder="Password (min 6)" autocomplete="new-password" required minlength="6">
+        <button type="submit">Create account</button>
+      </form>
+    </div>
+          </div>
+          </div>
+        </div>
+        <div class="cover-back"></div>
+      </div>
+    </section>
+
+  </main>
+  <script src="/static/background.js?v=16"></script>
+  <script src="/static/helpers.js?v=16"></script>
+  <script src="/static/dialog.js?v=16"></script>   
+  <script src="/static/icons.js?v=16"></script>  
+  <script src="/static/emoji.js?v=16"></script>   
+  <script src="/static/chat.js?v=17"></script>             
+  <script src="/static/stories.js?v=16"></script>
+  <script src="/static/forum.js?v=16"></script>     
+  <script src="/static/groups.js?v=16"></script>
+  <script src="/static/profile.js?v=16"></script>
+  <script src="/static/tour.js?v=16"></script> 
+  <script src="/static/book.js?v=16"></script>
+  <script src="/static/app.js?v=16"></script>
+</body>
+</html>

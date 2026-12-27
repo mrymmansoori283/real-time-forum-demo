@@ -1,0 +1,267 @@
+
+#book {
+  --flip: 1.25s;                 
+  --step: .07s;                  
+  --paper: #fffefd; --paper-2: #fff8f6;  
+  --rule: rgba(232,205,210,.4);  
+  --n: 4;                       
+  --total: calc(var(--n) * var(--step) + var(--flip));
+  --ease: cubic-bezier(.55, .05, .3, 1);
+  position: relative;
+  width: min(1240px, 100%);
+  height: min(840px, calc(100vh - 90px));
+  transition: transform var(--total) var(--ease);
+}
+#book.closed { transform: translateX(-25%); }  
+#book.open   { transform: none; }
+#book.pending { visibility: hidden; }
+#book.instant, #book.instant *, #book.instant *::before, #book.instant *::after { transition: none !important; }
+
+#book > .side-tabs { z-index: 1; }
+#book > .bookmark { z-index: 0; transition: left var(--total) var(--ease); }
+#book.closed > .bookmark { left: calc(50% + 60px); }   
+
+/* ---------- page block: paper edges you see on the closed book ---------- */
+#book::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 50%; height: 100%; border-radius: 2px 44px 44px 2px;
+  background: var(--paper);
+  pointer-events: none;
+}
+#book.closed::before { opacity: 1; transition: opacity .3s ease calc(var(--total) - .2s); }
+#book.open::before   { opacity: 0; transition: opacity .15s ease; }
+
+/* ---------- the notebook underneath ---------- */
+#book #app-view { position: absolute; inset: 0; width: auto; display: block; }
+#book .notebook { width: 100%; height: 100%; }
+#book.closed #app-view {
+  visibility: hidden; clip-path: inset(-120px -120px -120px 50%);
+  transition: clip-path 0s linear .3s, visibility 0s linear calc(var(--total) + .05s);
+}
+#book.open #app-view {
+  visibility: visible; clip-path: inset(-120px);
+  transition: clip-path 0s linear calc(var(--flip) + .05s), visibility 0s;
+}
+
+/* ---------- the leaves: cover + paper sheets, all hinged on the centre line ---------- */
+#auth-view {
+  position: absolute; inset: 0; width: auto; display: block; z-index: 5;
+  perspective: 4600px; perspective-origin: 50% 50%; pointer-events: none;
+}
+#book.closed #auth-view { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+#book.open   #auth-view { opacity: 0; visibility: hidden;
+  transition: opacity .5s ease calc(var(--total) - .15s), visibility 0s linear calc(var(--total) + .4s); }
+
+.leaf {
+  position: absolute; left: 50%; top: 0; width: 50%; height: 100%;
+  transform-origin: left center; transform-style: preserve-3d; pointer-events: none;
+}
+#book.open .leaf {
+  transform: rotateY(-180deg); z-index: calc(var(--i) + 1);
+  transition: transform var(--flip) var(--ease) calc(var(--i) * var(--step)),
+              z-index 0s linear calc(var(--i) * var(--step) + var(--flip) / 2);
+}
+#book.closed .leaf {
+  transform: none; z-index: calc(10 - var(--i));
+  transition: transform var(--flip) var(--ease) calc((var(--n) - var(--i)) * var(--step)),
+              z-index 0s linear calc((var(--n) - var(--i)) * var(--step) + var(--flip) / 2);
+}
+#book.closed .cover { pointer-events: auto; }
+
+.leaf > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* ----- paper sheets: inset 14px like the notebook's own page, so the blue cover frame shows around them ----- */
+.leaf.sheet { top: 14px; height: calc(100% - 28px); width: calc(50% - 14px); }
+.sheet-front, .sheet-back {
+  background-color: var(--tone, var(--paper));
+  background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
+  background-position: 0 14px;
+}
+.sheet-front { border-radius: 2px 26px 26px 2px; }
+.sheet-back  { transform: rotateY(180deg); border-radius: 26px 2px 2px 26px; overflow: hidden; }
+.page-clone { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* ----- the cover: woven journal cover with spine stitching, elastic band and title ----- */
+.cover-front, .cover-back {
+  background-color: var(--cover);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(90,74,99,.035) 0 2px, transparent 2px 5px);
+}
+.cover-front {
+  border-radius: 8px 44px 44px 8px; padding: 40px 70px 40px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center;
+}
+.cover-front::before {                      
+  content: ""; position: absolute; inset: 9px 9px 9px 32px; border: 2px dashed rgba(255,255,255,.6);
+  border-radius: 4px 36px 36px 4px; pointer-events: none;
+}
+.cover-front::after {                        
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 24px; border-radius: 8px 0 0 8px; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.8) 0 10px, transparent 8px 20px) 11px 0 / 2px 100% no-repeat,
+    linear-gradient(90deg, var(--cover-dark), var(--cover) 78%, rgba(218, 218, 218, 0.22));
+}
+.band {                                      
+  position: absolute; top: -3px; bottom: -3px; right: 40px; width: 22px; pointer-events: none;
+  background: linear-gradient(90deg, #d8b0bb, var(--pink-soft) 52%, var(--pink-soft) 68%, #d7b3bd);
+  box-shadow: 0 0 8px rgba(60,40,90,.28);
+}
+.cover-back {                              
+  transform: rotateY(180deg); border-radius: 44px 8px 8px 44px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.cover-back::before {                      
+  content: ""; position: absolute; inset: 9px 0 9px 9px; border: 2px dashed rgba(255,255,255,.6); border-right: none;
+  border-radius: 36px 0 0 36px; pointer-events: none;
+}
+
+#book { --book-h: min(840px, calc(100vh - 90px)); --head-h: 230px; --auth-min-h: 300px; }   
+
+#auth-view .cover-front { padding-top: var(--head-h); }
+#auth-view .cover-head { position: absolute; top: 75px; left: 40px; right: 70px; display: flex; flex-direction: column; align-items: center; gap: .55rem; pointer-events: none; }
+
+#auth-view .cover-title {
+  flex: none; margin: 0; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  color: #616d88;
+}
+#auth-view .cover-title .t-small {
+  font-family: 'Homemade Apple', cursive; font-weight: 400;
+  font-size: 3rem; line-height: 1;
+  transform: rotate(-3deg);
+  margin-bottom: -.2rem;
+}
+#auth-view .cover-title .t-big {
+  font-family: 'Sedgwick Ave', cursive; font-weight: 400;
+  font-size: 6.8rem; line-height: 1.05; letter-spacing: .02em;
+  transform: rotate(-2deg);
+}
+
+
+#auth-view .auth-stack { width: 100%; max-width: 310px; max-height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+#auth-view .label { position: relative; width: 100%; flex: 0 1 auto; min-height: 0; display: flex; }
+.label-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.l-fill { fill: var(--paper); }
+.l-line { fill: none; stroke-linejoin: round; }
+.l1 { stroke: #8a7494; stroke-width: 1.6; }
+.l2 { stroke: #c4b3cc; stroke-width: 1; }
+#auth-view .card {
+  position: relative; flex: 1; max-width: none; margin: 0;
+  display: flex; flex-direction: column;
+  --auth-max-h: calc(var(--book-h) - var(--head-h) - 44px);
+  min-height: min(var(--auth-min-h), var(--auth-max-h));
+  max-height: var(--auth-max-h);
+  overflow-y: auto; overscroll-behavior: contain; pointer-events: auto;
+  background: transparent; border: none; outline: none; box-shadow: none; border-radius: 0;
+  padding: 32px 60px;            
+}
+#auth-view .card::-webkit-scrollbar { width: 4px; }
+#auth-view .card {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 14px, #000 30px, #000 calc(100% - 30px), transparent calc(100% - 14px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, transparent 14px, #000 30px, #000 calc(100% - 30px), transparent calc(100% - 14px), transparent 100%);
+}
+#auth-view .card .sparkle { display: none; }
+#auth-view .card .subtitle { margin: 0 0 .6rem; font-size: .85rem; }
+#auth-view .card > .subtitle { margin-top: auto; }
+#auth-view .card > form { margin-bottom: auto; }
+#auth-view .card form { gap: .4rem; }
+#auth-view .card input, #auth-view .card select { padding: .42rem .85rem; font-size: .9rem; }
+#auth-view .card form button[type=submit] { padding: .5rem 1rem; font-size: .92rem; }
+#auth-view .card .tabs { margin-bottom: .6rem; padding: .2rem; }
+#auth-view .card .tabs button { padding: .3rem; font-size: .95rem; }
+#auth-view .card .row2 { display: flex; gap: .4rem; }
+#auth-view .card .row2 > * { flex: 1 1 0; width: 0; min-width: 0; height: 32px; padding-top: 0; padding-bottom: 0; }
+#auth-view .card .row2 > input  { flex-grow: 2; }                          
+#auth-view .card .row2 > select { flex-grow: 3; padding-left: .7rem; padding-right: .3rem; }   
+#auth-view .card .message { display: none; }
+#auth-view .card .message:not(:empty) {
+  position: relative; display: flex; align-items: center; gap: .65rem; min-height: 0; margin: .5rem 0 .65rem; padding: .35rem .75rem;
+  border-radius: 18px; text-align: left; font-family: var(--hand); font-style: normal; font-size: 1.02rem; line-height: 1.25;
+  border: 1.5px dashed var(--pink); transform: rotate(-.6deg); box-shadow: 1px 2px 0 rgba(150,90,110,.16);
+}
+#auth-view .card .message::before {            
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff;
+  font-family: var(--sans); font-weight: 700; font-size: .9rem; line-height: 1;
+}
+#auth-view .card .message::after {                     
+  content: ""; position: absolute; top: -9px; right: 24px; width: 46px; height: 14px; background: var(--lav); opacity: .9;
+  transform: rotate(4deg); box-shadow: 0 1px 0 rgba(0,0,0,.05);
+}
+
+#auth-view .card > * { flex-shrink: 0; }
+#auth-view .card .message:not(:empty)::before { flex-shrink: 0; }
+#auth-view .card .message:not(:empty) { position: sticky; top: 4px; z-index: 3; } 
+#auth-view .card .message.error:not(:empty) { background: #f9dde4; color: #8f3452; animation: note-wiggle .45s ease-in-out; }
+#auth-view .card .message.error::before { content: "!"; background: var(--danger); }
+#auth-view .card .message.ok:not(:empty) { background: var(--mint); border-color: var(--green); color: #3f7456; animation: note-pop .25s ease-out; }
+#auth-view .card .message.ok::before { content: "♥"; background: var(--green); font-size: .8rem; }
+@keyframes note-wiggle { 0%,100% { transform: rotate(-.6deg); } 20% { transform: translateX(-5px) rotate(-2deg); } 40% { transform: translateX(4px) rotate(1deg); } 60% { transform: translateX(-3px) rotate(-1.4deg); } 80% { transform: translateX(2px) rotate(-.2deg); } }
+@keyframes note-pop { from { opacity: 0; transform: translateY(-5px) rotate(-1.6deg); } to { opacity: 1; transform: rotate(-.6deg); } }
+
+#auth-view .card .invalid { border-color: var(--danger); background: #fff0f2; animation: field-shake .3s ease-in-out; }
+@keyframes field-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* ---------- open notebook paper = same bright ruled paper as the leaves ---------- */
+.page {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
+  background-position: 0 14px;
+}
+
+/* ---------- scrollbars: invisible until you scroll, then they show and fade away (class set by book.js) ---------- */
+::-webkit-scrollbar-thumb { background: transparent; transition: background .3s ease; }
+.is-scrolling::-webkit-scrollbar-thumb { background: #c9b8d2; }
+@supports (-moz-appearance: none) {            /* Firefox */
+  * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .is-scrolling { scrollbar-color: #c9b8d2 transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) { #book { --flip: .25s; --step: .03s; } }
+
+/* ---------- small screens: leaves fill the screen and swing away ---------- */
+@media (max-width: 960px) {
+  #book { width: 100%; height: 100vh; height: 100dvh; --book-h: 100vh; --book-h: 100dvh; }
+  #book.closed { transform: none; }
+  #auth-view .cover-head { top: 55px; left: 34px; right: 14px; }
+  #auth-view .cover-title .t-big { font-size: 4.2rem; }
+  #auth-view .cover-title .t-small { font-size: 1.8rem; }
+  #book::before, .band { display: none; }
+  .leaf { left: 0; width: 100%; }
+  .cover-front { border-radius: 0; padding: 30px 14px 30px 34px; }
+  .cover-front::before { border-radius: 4px; }
+  .sheet-front, .sheet-back, .cover-back { border-radius: 0; }
+  .leaf.sheet { top: 0; height: 100%; width: 100%; }
+  #auth-view .card input, #auth-view .card select { font-size: 16px; }   
+  #book.open .leaf { transform: rotateY(-100deg); }
+  #book.closed #app-view, #book.open #app-view { clip-path: none; }
+  #book { overflow: hidden; }   
+}
+/* ---------- very small phones / short screens: smaller title so the login box keeps its room ---------- */
+@media (max-width: 380px) {
+  #auth-view .cover-title .t-big { font-size: 3.4rem; }
+  #auth-view .cover-title .t-small { font-size: 1.5rem; }
+  #auth-view .card { padding-left: 34px; padding-right: 34px; }
+  .cover-front { padding-right: 10px; }
+  #book { --head-h: 190px; }
+  #auth-view .cover-head { top: 40px; }
+}
+@media (max-width: 960px) and (max-height: 520px) {
+  #book { --head-h: 110px; }
+  #auth-view .cover-head { top: 14px; flex-direction: row; }
+  #auth-view .cover-title { flex-direction: row; gap: .6rem; align-items: baseline; }
+  #auth-view .cover-title .t-big { font-size: 2.4rem; }
+  #auth-view .cover-title .t-small { font-size: 1.2rem; margin: 0; }
+  #auth-view .card { --auth-min-h: 200px; padding-top: 18px; padding-bottom: 18px; }
+}
+/* ---------- eye button inside the password boxes ---------- */
+#auth-view .pw-wrap { position: relative; display: flex; align-items: center; }
+#auth-view .pw-wrap > input { flex: 1; min-width: 0; padding-right: 2.5rem; }
+#auth-view .pw-eye {
+  position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; padding: 0;
+  display: grid; place-items: center; border: none; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+  transition: color .15s, background .15s;
+}
+#auth-view .pw-eye:hover { color: var(--pink); background: var(--pink-soft); }
+#auth-view .pw-eye:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+#auth-view .pw-eye[aria-pressed="true"] { color: var(--pink); }
+input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear { display: none; }

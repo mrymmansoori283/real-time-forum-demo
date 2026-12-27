@@ -1,0 +1,13 @@
+services:
+  forum:
+    build:
+      context: ..                      # the project root (where main.go is)
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - forum-data:/data      # forum.db + uploads/ survive restarts and rebuilds
+    restart: unless-stopped
+
+volumes:
+  forum-data:

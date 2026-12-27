@@ -1,0 +1,9 @@
+.git
+.gitignore
+.DS_Store
+cookies.txt
+forum.db
+forum.db-shm
+forum.db-wal
+uploads
+docker

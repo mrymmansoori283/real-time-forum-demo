@@ -1,0 +1,148 @@
+/* ================= DARK MODE PALETTE  ================= */
+html[data-theme="dark"] {
+  --t-bg: #171F3D;          
+  --t-cover: #929DBD;      
+  --t-page: #171F3D;        
+  --t-ink: #F2E5D0;         
+  --t-muted: #929DBD;       
+  --t-accent: #E6B49F;      
+  --t-on-accent: #171F3D;   
+}
+
+html[data-themed] {
+  --t-muted: color-mix(in srgb, var(--t-ink) 55%, var(--t-page));   
+  --bg: var(--t-bg);
+  --cover: var(--t-cover);
+  --cover-dark: color-mix(in srgb, var(--t-cover) 82%, var(--t-bg));
+  --page: var(--t-page);
+  --page-2: color-mix(in srgb, var(--t-page) 93%, var(--t-ink));
+  --panel: color-mix(in srgb, var(--t-page) 90%, var(--t-ink));
+  --field: color-mix(in srgb, var(--t-page) 85%, var(--t-ink));
+  --line: color-mix(in srgb, var(--t-page) 78%, var(--t-ink));
+  --ink: var(--t-ink);
+  --muted: var(--t-muted);
+  --pink: var(--t-accent);
+  --pink-soft: color-mix(in srgb, var(--t-accent) 30%, var(--t-page));
+  --lav: color-mix(in srgb, var(--t-muted) 32%, var(--t-page));
+  --blue: color-mix(in srgb, var(--t-muted) 22%, var(--t-page));
+  --peach: color-mix(in srgb, var(--t-accent) 24%, var(--t-page));
+  --mint: color-mix(in srgb, var(--t-ink) 14%, var(--t-page));
+  --butter: color-mix(in srgb, var(--t-ink) 20%, var(--t-page));
+  --danger: color-mix(in srgb, #b4506b 60%, var(--t-ink));
+  --paper: var(--t-page);
+  --paper-2: var(--panel);
+  --rule: color-mix(in srgb, var(--t-ink) 9%, transparent);
+}
+html[data-theme="dark"] {
+  --t-muted: #929DBD;
+  --panel: #354366;                  
+  --line: #929DBD;                   
+  --page-2: color-mix(in srgb, #354366 55%, #171F3D);
+  --field: color-mix(in srgb, #354366 60%, #171F3D);
+}
+html[data-themed] #book { --paper: var(--t-page); --paper-2: var(--panel); --rule: color-mix(in srgb, var(--t-ink) 9%, transparent); }
+html[data-themed] { color-scheme: dark; }
+html[data-themed][data-scheme="light"] { color-scheme: light; }
+
+/* ================= B. places where the project had a fixed color ================= */
+html[data-themed] :is(input, select, textarea) { background: var(--field); }
+html[data-themed] :is(input, select, textarea):focus { background: var(--panel); }
+html[data-themed] .search input,
+html[data-themed] #chat-form input#chat-input { background: var(--field); }
+html[data-themed] :is(form button[type=submit], .btn, .badge, .avatar-add, .profile-avatar-add, .gp-stat.alert, .gp-count.alert,
+  #story-form #story-post, .tour-btn, #auth-view .card .message::before) { color: var(--t-on-accent); }
+html[data-themed] :is(.message.ok, .avatar-msg, .profile-note) { color: var(--green); }
+html[data-themed] .polaroid { background: var(--panel); }
+html[data-themed] .polaroid-photo { background: var(--blue); }
+html[data-themed] .band { background: linear-gradient(90deg, color-mix(in srgb, var(--pink-soft) 82%, var(--t-bg)), var(--pink-soft) 52%, var(--pink-soft) 68%, color-mix(in srgb, var(--pink-soft) 82%, var(--t-bg))); }
+html[data-themed] #auth-view .cover-title { color: color-mix(in srgb, var(--t-cover) 25%, var(--t-bg)); }
+html[data-themed] .l1 { stroke: color-mix(in srgb, var(--t-cover) 40%, var(--t-bg)); }
+html[data-themed] .l2 { stroke: color-mix(in srgb, var(--t-cover) 70%, var(--t-ink)); }
+html[data-themed] #auth-view .card .message.error:not(:empty) { background: color-mix(in srgb, var(--danger) 28%, var(--t-page)); color: var(--t-ink); }
+html[data-themed] #auth-view .card .message.ok:not(:empty) { color: var(--t-ink); }
+html[data-themed] #auth-view .card .invalid { background: color-mix(in srgb, var(--danger) 18%, var(--t-page)); }
+html[data-themed] .is-scrolling::-webkit-scrollbar-thumb { background: var(--line); }
+html[data-themed] .is-scrolling { scrollbar-color: var(--line) transparent; }
+html[data-themed] .avatar.av2 { background: color-mix(in srgb, var(--t-accent) 14%, var(--t-page)); }
+html[data-themed] .avatar.av4 { background: color-mix(in srgb, var(--t-ink) 12%, var(--t-page)); }
+html[data-themed] :is(.pip.offline, .presence::before, .gp-dot) { background: var(--muted); }
+html[data-themed] .gp-dot.on { background: var(--green); }
+html[data-themed] :is(.msg-menu, .fm-preview .x, .fm-dropdown) { background: var(--panel); }
+html[data-themed] :is(.back-btn, #fm-main button:not(.link):not(.x):not([type=submit]), #fm-main button.gp-btn:not(.link):not(.x):not([type=submit]), .tour-btn.ghost) { border-color: var(--line); }
+html[data-themed] .fm-cats label, html[data-themed] .fm-cats label:nth-child(3n+2) { background: color-mix(in srgb, var(--t-muted) 18%, var(--t-page)); }
+html[data-themed] .fm-cats label:has(input:checked) { outline-color: var(--muted); }
+html[data-themed] #fm-main button.gp-btn.gp-primary:not(.link):not(.x):not([type=submit]):hover { background: color-mix(in srgb, var(--pink-soft) 75%, var(--pink)); }
+html[data-themed] .gp-badge.admin { color: var(--t-ink); border-color: var(--line); }
+html[data-themed] :is(.gp-badge.member, .gp-badge.wait) { color: var(--t-ink); }
+html[data-themed] .gp-hero .gp-stat { background: color-mix(in srgb, var(--t-page) 50%, transparent); }
+html[data-themed] .avatar.big { box-shadow: 0 0 0 5px var(--panel), 0 0 0 6.5px var(--line); }
+html[data-themed] .profile-pic.has-story { background: linear-gradient(135deg, var(--pink), color-mix(in srgb, var(--pink) 70%, var(--t-ink)) 55%, var(--lav)); }
+html[data-themed] .profile-pic.has-story .avatar.big { box-shadow: 0 0 0 4px var(--panel); }
+html[data-themed] .profile-me { background: radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 18px 18px, var(--panel); }
+html[data-themed] .story-chip.seen .story-ring { background: color-mix(in srgb, var(--t-ink) 12%, var(--t-page)); }
+html[data-themed] .sv-card { background: var(--panel); }
+html[data-themed] .sv-nav { background: color-mix(in srgb, var(--panel) 85%, transparent); }
+
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease, box-shadow .4s ease, outline-color .4s ease !important;
+}
+@media (prefers-reduced-motion: reduce) { html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: none !important; } }
+
+#theme-btn {
+  position: fixed; top: 10px; right: 12px; z-index: 60; width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 50%; border: 1.5px solid var(--line, #f0dcdc); background: var(--panel, #fff7f5); color: var(--ink, #5a4a63);
+  cursor: pointer; padding: 0; box-shadow: 0 4px 14px rgba(0,0,0,.18); transition: transform .2s, background-color .4s, color .4s, border-color .4s;
+}
+#theme-btn:hover { transform: rotate(60deg); }
+#theme-btn:focus-visible { outline: 3px solid var(--pink, #d9879f); outline-offset: 2px; }
+#theme-btn svg { width: 22px; height: 22px; }
+
+.th-overlay {
+  position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(20, 14, 30, .55); animation: th-fade .2s ease-out;
+}
+.th-overlay.hidden { display: none; }
+@keyframes th-fade { from { opacity: 0; } }
+.th-modal {
+  width: min(520px, 100%); max-height: 92vh; max-height: 92dvh; overflow: auto; background: var(--page, #fcf1f0); color: var(--ink, #5a4a63);
+  border: 2px solid var(--line, #f0dcdc); border-radius: 24px; padding: 18px 22px 20px; box-shadow: 0 24px 70px rgba(0,0,0,.45);
+  font-family: var(--sans, system-ui, sans-serif); animation: th-pop .25s ease-out;
+}
+@keyframes th-pop { from { transform: translateY(12px) scale(.98); opacity: 0; } }
+.th-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.th-head h2 { margin: 0; font-family: var(--hand, cursive); font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.th-x { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.th-sub { margin: .1rem 0 .9rem; color: var(--muted, #9a88a8); font-size: .92rem; }
+
+.th-modal h3 { margin: 0 0 .5rem; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 1.15rem; }
+.th-options { display: grid; gap: 8px; }
+.th-opt { position: relative; display: flex; align-items: center; gap: .8rem; padding: .6rem .8rem; border: 2px solid var(--line); border-radius: 16px; background: var(--panel); cursor: pointer; transition: border-color .2s, background-color .4s; }
+.th-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.th-opt:has(input:checked) { border-color: var(--pink); }
+.th-opt:has(input:focus-visible) { outline: 3px solid var(--pink); outline-offset: 2px; }
+.th-opt b { display: block; font-weight: 600; font-size: .98rem; }
+.th-opt small { color: var(--muted); font-size: .8rem; }
+.th-sw { display: flex; flex: none; border-radius: 10px; overflow: hidden; border: 1.5px solid rgba(128,128,128,.35); }
+.th-sw i { display: block; width: 18px; height: 34px; }
+.th-custom { margin-top: 12px; padding: 12px; border: 1.5px dashed var(--line); border-radius: 16px; }
+.th-custom[hidden] { display: none; }
+.th-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.th-pick { display: flex; align-items: center; gap: .6rem; font-size: .9rem; }
+.th-pick input[type=color] { flex: none; width: 42px; height: 34px; padding: 2px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; }
+.th-pick span { display: block; line-height: 1.15; }
+.th-pick small { display: block; color: var(--muted); font-size: .72rem; }
+.th-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.th-btn { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: .4rem 1rem; cursor: pointer; font-size: .88rem; }
+.th-btn:hover { background: var(--panel); }
+.th-btn.primary { background: var(--pink); border-color: var(--pink); color: var(--t-on-accent, #fff); }
+.th-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 16px; }
+.th-foot p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 760px) {
+  .th-modal { padding: 14px 14px 16px; border-radius: 20px; }
+  .th-pickers { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  #theme-btn { top: 12px; right: 12px; width: 38px; height: 38px; }
+  #logout-btn { margin-right: 58px !important; }
+}
